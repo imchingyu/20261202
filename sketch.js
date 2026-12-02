@@ -1188,7 +1188,7 @@ function drawStampInterface(p) { // 用 p5.js 繪製集章進度、白色膠囊�
   p.textStyle(p.BOLD); // 將集章數字與標籤設為粗體
   p.textSize(18); // 設定易讀的集章進度字級
   p.fill(255, 246); // 設定左上進度膠囊的白色半透明底
-  const progressY = p.width < 360 ? 156 : p.width < 500 ? 140 : 92; // 窄螢幕將進度列移到工具列下方
+  const progressY = p.width < 360 ? 156 : p.width < 500 ? 140 : 112; // 為標題副標題保留空間並將進度列另起一行
   p.rect(138, progressY, 250, 62, 20); // 繪製加大後的左上答題進度膠囊
   p.fill("#263b42"); // 設定進度文字的深色
   p.text(`答對 ${completedQuestions} / 6`, 138, progressY - 14); // 顯示已答對的題數
@@ -1450,10 +1450,10 @@ const interfaceSketch = (p) => { // 建立以 p5.js 負責的 2D 操作介面
     p.fill(nightMode ? "#cad5e0" : "#34565a"); // 依日夜模式調整底部操作提示顏色
     p.textSize(16); // 放大底部鍵盤與滑鼠操作提示字級
     p.text(p.width < 360 ? "方向鍵移動・滑鼠調角" : p.width < 520 ? "方向鍵移動・滑鼠旋轉・滾輪縮放" : "鍵盤 ↑↓←→ 移動   ·   滑鼠拖曳調角   ·   滾輪縮放", 28, p.height - 25); // 明確顯示鍵盤移動與滑鼠鏡頭功能
-    p.textAlign(p.RIGHT, p.BOTTOM); // 將平台統計資訊靠右下對齊
+    p.textAlign(p.LEFT, p.BOTTOM); // 將平台統計移至左下避免與聊天室入口重疊
     p.fill(nightMode ? "#cad5e0" : "#34565a"); // 依日夜模式調整統計文字顏色
     p.textSize(p.width < 520 ? 14 : 16); // 依畫面寬度調整人物統計字級
-    if (p.width >= 360) p.text(`${walkers.length} 位行人・1 位釣客`, p.width - 28, p.height - 25); // 依行人清單顯示居民與釣魚者數量
+    if (p.width >= 360) p.text(`${walkers.length} 位行人・1 位釣客`, 28, p.height - 50); // 在操作提示上方顯示島上居民統計
     drawStampInterface(p); // 以 p5 繪製白色集章標籤與地點說明
     renderer.render(scene, camera); // 由 p5 主迴圈更新 Three.js 3D 場景
   }; // 結束每影格介面繪製
